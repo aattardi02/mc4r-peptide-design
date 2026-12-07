@@ -24,17 +24,17 @@ paper says, with an explicit verdict, and the places where my first answer was w
 
 ## Main results
 
-| Check | Result |
-|---|---|
-| Method followed: Cys and Met excluded | 0 Cys and 0 Met in 70,657 residues |
-| Method followed: library size | 184 cyclic + 6 controls + 189 linear peptides selected, as in the paper |
-| Method followed: alanine needed for the paper's cyclisation chemistry | 65% of 13-mers and 87% of 16-mers contain one |
-| Does my score rank the paper's own peptides? | The paper's hit scores higher than 99% of my 3,986 cyclic designs |
-| Does the score predict potency? | **No.** The paper's best variant (E5P) is 51× more potent than the hit but scores 2.7× lower (figure below) |
-| Known motif reproduced | A Trp followed by Arg (reversed XXRW) in 43% of the selected cyclic peptides against 18% of all designs, 2.4× |
-| Linear peptides enter the pocket N-terminus first, as in the paper | 188 of 189 |
+| Check                                                                 | Result                                                                                                              |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Method followed: Cys and Met excluded                                 | 0 Cys and 0 Met in 70,657 residues                                                                                  |
+| Method followed: library size                                         | 184 cyclic + 6 controls + 189 linear peptides selected, as in the paper                                             |
+| Method followed: alanine needed for the paper's cyclisation chemistry | 65% of 13-mers and 87% of 16-mers contain one                                                                       |
+| Does my score rank the paper's own peptides?                          | The paper's hit scores higher than 99% of my 3,986 cyclic designs                                                   |
+| Does the score predict potency?                                       | **No.** The paper's best variant (E5P) is 51× more potent than the hit but scores 2.7× lower (figure below) |
+| Known motif reproduced                                                | A Trp followed by Arg (reversed XXRW) in 43% of the selected cyclic peptides against 18% of all designs, 2.4×      |
+| Linear peptides enter the pocket N-terminus first, as in the paper    | 188 of 189                                                                                                          |
 
-![Composite score against measured potency for the paper's own peptides](figures/campaign/06_score_vs_potency.png)
+![Composite score against measured potency for the paper's own peptides](figures/campaign/02_score_landscape.png)
 
 The score that AlphaFold gives (pLDDT × ipTM) is useful for triage and does not tell you which peptide
 is the better agonist. That is the main caution for anyone using it to pick peptides.
