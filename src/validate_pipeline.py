@@ -150,8 +150,8 @@ def fig2_score_landscape(data=None):
     print("     share is ~60-70% in every split). The cause is NOT identified.")
     print("     Report it as an open observation, not as a match.")
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
-    for ax, rows, name, col in ((axes[0], lin, "Linear peptides", "#35618f"),
-                                (axes[1], cyc, "Cyclic peptides", "#35618f")):
+    for ax, rows, name, col in ((axes[0], lin, "Linear peptides (8-12-mers)", "#35618f"),
+                                (axes[1], cyc, "Cyclic peptides (13/16-mers)", "#35618f")):
         x = [r["plddt"] * 100 for r in rows]
         y = [r["i_ptm"] for r in rows]
         ax.scatter(x, y, s=9, alpha=.25, c=col, edgecolors="none")
@@ -160,7 +160,7 @@ def fig2_score_landscape(data=None):
         ax.grid(alpha=.2)
         ax.set_ylabel("ipTM")
     _mark_hit(axes[1], cyc)
-    fig.suptitle("Our Figure 1b / 1c  -  compare side by side with the paper", y=1.02)
+    fig.suptitle("13/16-mers de-novo designed based on MC4R binding pocket", y=1.02)
     _save(fig, "02_score_landscape.png")
     return fig
 
