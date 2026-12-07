@@ -1,0 +1,8 @@
+# versions used for the work in this repository (ColabDesign itself is installed from GitHub, see README)
+jax==0.11.2
+jaxlib==0.11.2          # GPU: install the CUDA build of jax for your machine
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+dm-haiku==0.0.17
+ml-collections==1.1.0

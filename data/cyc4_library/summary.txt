@@ -1,0 +1,15 @@
+LIBRARY cyclic 4-mers   (library_cyc4)
+   designs in the CSV : 544   (expected 1000)
+   PROBLEM 544 designs, expected 1000 (some jobs unfinished or failed?)
+   rules              : all 544 designs are 4-residue rings with residue 1 in {C,S,T}
+   structures         : 544 model-1 files + 544 model-2 files present
+   distinct sequences : 43 of 544  (8% unique; most repeated: CRRI x88, CKRI x72, CIRR x60)
+   residue 1          : C 449, S 79, T 16
+   Cys / Met beyond residue 1 (allowed): 4 / 1 designs
+   hotspot subsets    : 16 distinct (97,258,261 x60, 197,261,288 x60, 129,197,288 x52 ...)
+   composite (pLDDT x ipTM, model average): mean 0.257, median 0.264, 90th pct 0.276, max 0.290
+   two models agree?  : ipTM model 1 vs 2: mean gap 0.06; 4 design(s) differ by more than 0.2
+   time per design    : median 9.0 min; total 79 node-hours
+   written            : ranked_unique.csv (43 distinct sequences), fetch_list.txt (86 files)
+
+VERDICT: 1 PROBLEM(S) above

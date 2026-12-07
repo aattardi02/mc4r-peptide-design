@@ -1,0 +1,9 @@
+# AlphaFold weights, downloaded separately (see README)
+/params/
+# design outputs written when you run the design scripts
+/designs_*.csv
+/pdbs/
+/pdbs_selected/
+/library_pdbs/
+__pycache__/
+*.pyc
