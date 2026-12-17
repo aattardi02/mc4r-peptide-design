@@ -112,6 +112,4 @@ Built on AlphaFold2 (DeepMind), ColabDesign (Ovchinnikov, Sokrypton and colleagu
 cyclic offset (Rettie et al.). The receptor structure is PDB 6W25. The peptides and EC50 values in
 `data/controls.csv` are taken from Møller et al.
 
-The code and analyses were developed together with an AI coding assistant (Claude Code, Anthropic). The
-questions, the wet-lab context and the decisions are mine, and the section "Where checking changed my
-conclusions" lists corrections made along the way.
+The code and analyses were developed together with an AI coding assistant (Claude Code, Anthropic).
