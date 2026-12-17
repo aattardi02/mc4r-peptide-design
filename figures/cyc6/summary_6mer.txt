@@ -1,0 +1,242 @@
+6-MER LIBRARY: 1500 designs, 538 distinct sequences; reference campaign 3,986 cyclic 13/16-mers; model-1 PDBs: yes; model-2 PDBs: yes
+
+==========================================================================
+FIGURE 1: Amino acid usage
+QUESTION: Paper: rm_aa='C,M'. Ours: residue 1 only C/S/T, Cys and Met FREE at 2..6. Are the rules obeyed, and is the usage varied?
+==========================================================================
+
+   residue 1 : C 534, S 699, T 267
+   VERDICT residue 1 in C/S/T: PASS - all designs
+   Cys at positions 2-6: 231 designs; Met at positions 2-6: 676 designs (allowed here; the paper excluded both)
+   most used residues overall: I 24%, R 19%, S 12%, C 8%, K 8%, M 8%
+   residues never used: 
+
+   LOOK FOR: positions 2-6 spread over many residues. A few tall bars = the design loop collapsed onto a narrow vocabulary.
+   saved -> figures_6mer/01_residue_usage.png
+
+==========================================================================
+FIGURE 2: Score landscape (paper Fig 1b/c)
+QUESTION: Where do the 6-mer scores sit relative to the paper-faithful 13/16-mer cyclic campaign?
+==========================================================================
+
+   6-mers : pLDDT median 54, ipTM median 0.63, composite median 0.341, max 0.417
+   13/16  : pLDDT median 64, ipTM median 0.65, composite median 0.409, max 0.679
+   share of 6-mers above the 13/16-mer median composite: 1.9%
+   CAUTION: pLDDT is averaged over the binder only, so it is naturally lower for 6 residues; do not compare composites across lengths (the pilot notes say the same).
+   saved -> figures_6mer/02_score_landscape.png
+
+   OVERLAY of lengths on the score landscape (pLDDT is averaged over the binder only, so it is length-dependent):
+   13/16-mer  n= 3,986  pLDDT median  64.2  ipTM median 0.65  composite median 0.409  max 0.679
+   4-mer      n= 1,000  pLDDT median  44.2  ipTM median 0.61  composite median 0.264  max 0.290
+   5-mer      n= 1,000  pLDDT median  51.7  ipTM median 0.59  composite median 0.304  max 0.382
+   6-mer      n= 1,500  pLDDT median  53.6  ipTM median 0.63  composite median 0.341  max 0.417
+   saved -> figures_6mer/02b_score_landscape_by_length.png
+
+==========================================================================
+FIGURE 3: Cyclisation feasibility
+QUESTION: Paper: >=1 Ala so MeNbz chemistry can close the ring. Ours (SICLOPPS): residue 1 must be Cys/Ser/Thr. Does every design qualify?
+==========================================================================
+
+   1500/1500 designs (100%) have C/S/T at residue 1 - by construction (a logit bias), so this is a rule check, not a result.
+   residue 1: S 699 (47%), C 534 (36%), T 267 (18%)
+   Cys elsewhere could also take part in disulfide chemistry; designs with Cys at positions 2-6: 231
+
+   LOOK FOR: 100% pass. The skew towards C (not S/T) comes from the optimiser's preference, not from the rule.
+   saved -> figures_6mer/03_residue1_rule.png
+
+==========================================================================
+FIGURE 4: The WR sub-motif
+QUESTION: Paper: reversed WR enriched 16-fold in ACTIVE cyclic hits. Is it enriched in our high-scoring 6-mers?
+==========================================================================
+
+   top 5% = 75 designs, background 1425. CAUTION: no assay data, so this is top-SCORING vs rest, a weaker test than the paper's.
+   WR: top   0.0%  background   1.5%  enrichment 0.00x
+   RW: top   0.0%  background   0.1%  enrichment 0.00x
+   WK: top   0.0%  background   2.9%  enrichment 0.00x
+   KW: top   0.0%  background   0.4%  enrichment 0.00x
+   designs containing W at all: 160 of 1500. A motif that needs W cannot be tested if W is almost never chosen.
+   commonest ring pairs in the top set: IS 63/75, MR 43/75, SM 43/75, RP 28/75, RK 25/75
+   saved -> figures_6mer/04_wr_motif.png
+
+==========================================================================
+FIGURE 5: Score by class
+QUESTION: One geometry and one length here, so 'cyclic vs linear' cannot be repeated. Instead: does the score depend on residue 1 or on the hotspot subset?
+==========================================================================
+
+   composite by residue 1:
+     C: n=534  median 0.348  max 0.417
+     S: n=699  median 0.341  max 0.410
+     T: n=267  median 0.339  max 0.403
+   composite by hotspot subset (one random draw per job):
+     258,284,288  n= 50  median 0.356  max 0.407
+     197,284,288  n=100  median 0.348  max 0.407
+     97,258,284   n= 50  median 0.347  max 0.417
+     97,129,197   n= 50  median 0.344  max 0.417
+     129,197,258  n= 50  median 0.342  max 0.410
+     129,197,288  n=100  median 0.341  max 0.410
+     197,258,284  n=100  median 0.341  max 0.417
+     129,258,288  n=150  median 0.341  max 0.410
+     197,258,288  n= 50  median 0.341  max 0.407
+     197,261,284  n= 50  median 0.341  max 0.417
+     97,129,258   n=150  median 0.341  max 0.417
+     129,261,288  n=100  median 0.341  max 0.410
+     197,261,288  n= 50  median 0.341  max 0.410
+     97,258,288   n= 50  median 0.340  max 0.400
+     97,197,288   n=150  median 0.340  max 0.417
+     97,129,284   n= 50  median 0.338  max 0.407
+     97,261,284   n=100  median 0.334  max 0.407
+     97,197,261   n= 50  median 0.334  max 0.410
+     97,284,288   n= 50  median 0.329  max 0.400
+   spread of the subset medians: 0.329 to 0.356 (the 6-mer composite range is only ~0.20-0.42, so a difference below ~0.01 is small).
+
+   LOOK FOR: subsets with clearly higher scores would mean the random hotspot draw matters. Near-equal medians mean it adds little (the pilot saw the same).
+   saved -> figures_6mer/05_score_by_residue1_and_hotspots.png
+
+==========================================================================
+FIGURE 6: Score versus measured potency
+QUESTION: NOT REPEATABLE: needs cAMP assay data for these peptides, and there is none.
+==========================================================================
+
+   Nothing was run. When assays exist, V.fig6_score_vs_potency() takes controls.csv-style data. Reminder from the project notes:
+   the composite does NOT predict agonism, so a high score here is not evidence of activity.
+
+==========================================================================
+FIGURE 7: Library size (paper) / duplication (ours)
+QUESTION: Did we get the library we planned, and how many DISTINCT peptides is that?
+==========================================================================
+
+   designs obtained 1500; distinct sequences 538 (36% of designs)
+   most repeated: SIIRMR x73, CKIIRM x71, SMRRII x42, SMCRII x40, CRIIRM x39, SILRMR x31
+   new distinct sequences found in the last 100 designs (by seed order): 27; last new one at design #1498
+   NEW distinct sequences per block of 100 designs (seed order): 75, 52, 38, 39, 34, 40, 30, 33, 23, 38, 28, 32, 21, 28, 27
+   saturation ESTIMATE (Chao1; a LOWER bound, which was 10-15% low on the first 500 designs of the 4-residue library but 25 too HIGH for the 5-residue one, so treat it as +-30%): total distinct sequences >= 1413; expected at 3000 designs ~830, at 4500 ~1024 (singletons 355, doubletons 72)
+   distinct per job (50 seeds each): median 40; union over 30 tasks 538
+   same sequence, different design runs: composite range (max-min) median 0.000 over 59 sequences seen >=5 times
+
+   LOOK FOR: a curve that keeps rising = more designs give more peptides. A curve that has flattened (as here if so) means further designs mostly repeat known sequences.
+   saved -> figures_6mer/07_library_diversity.png
+
+==========================================================================
+FIGURE 8: Known-motif panel (paper Fig S2)
+QUESTION: Do any of the paper's HFRW-type motifs occur in our 6-mers?
+==========================================================================
+
+   538 distinct 6-mer rings, 1500 designs. Each motif is 4 residues (X = any), searched around the ring.
+   motif    distinct rings  all designs  reversed (rings)  paper fwd/rev
+   HFRW                  0            0                 0         (0, 0)
+   HFRX                  0            0                 0         (0, 0)
+   HFXW                  0            0                 0         (0, 0)
+   HXRW                  0            0                 0         (0, 2)
+   XFRW                  1            1                 0         (0, 0)
+   HFXX                  0            0                 0         (0, 0)
+   XFXW                  2            3                 3         (3, 2)
+   XXRW                  2            2                12      (10, 109)
+   HXRX                  0            0                 1         (3, 2)
+   HXXW                  0            0                 0         (5, 3)
+   XFRX                 43           77                 9        (23, 1)
+   CAUTION: the paper's counts come from active peptides of 13-16 residues; a 6-mer ring cannot hold much beyond one 4-residue motif and mostly lacks H and W, so zeros are expected.
+
+==========================================================================
+FIGURE 9: Pocket geometry (paper Fig S1)
+QUESTION: Do the 6-mers sit in the orthosteric pocket and touch the hotspots they were steered at?
+==========================================================================
+
+   view          n  pocket cov  in pocket  >=1 hotspot  hotspots touched (of 3)  contacts
+   model1     1500         43%        70%          89%                     1.43      12.3
+   model2     1500         40%        69%          83%                     1.30      11.6
+   consensus  1500         35%        76%          74%                     1.02       9.4
+   union      1500         48%        66%          93%                     1.72      14.5
+   pocket cov = share of the 20 canonical pocket residues touched (<4 A); in pocket = share of the design's receptor contacts that are pocket residues.
+   LOOK FOR: 'in pocket' well above 50% and several hotspots touched; a random hotspot draw that is mostly ignored adds little.
+
+   STEERING CONTROL: did the designs touch THEIR chosen hotspots more than a random 3-of-7 subset would be touched?
+   chosen subset: 1.43 of 3 touched, >=1 touched in 89% of designs
+   same designs vs all 35 possible subsets: 1.54 of 3 touched, >=1 in 90%
+   -> difference chosen minus average-subset: -0.10 hotspots. A value near 0 means the hotspot choice did not steer the design.
+   saved -> figures_6mer/09_pocket_geometry.png
+
+==========================================================================
+FIGURE 10: Binding modes (paper Fig S3)
+QUESTION: Do the 6-mers engage the pocket in several distinct ways?
+==========================================================================
+
+   Method (paper's S3): binary vector of contacted receptor residues (<4 A), Hamming distance, average linkage, cut at 10.
+   all designs                  n=1500  clusters at 10: 6   sizes of the largest: [824, 657, 14, 2, 2, 1]   (contacts per design: median 12, vector length 42)
+      sensitivity (cut distance -> clusters): 1->339, 2->231, 3->163, 4->106, 6->47, 8->17
+   best per distinct sequence   n= 538  clusters at 10: 6   sizes of the largest: [470, 53, 10, 2, 2, 1]   (contacts per design: median 12, vector length 42)
+      sensitivity (cut distance -> clusters): 1->339, 2->231, 3->168, 4->107, 6->48, 8->16
+   CAUTION: the paper's cut of 10 was chosen for larger peptides with many more contacts. A short ring touches only ~10 residues, so two designs can differ by at most ~20 and a cut of 10 merges almost everything: the sensitivity line above is the fairer test.
+   LOOK FOR: several clusters = several poses. One giant cluster = the loop collapsed onto one pose. The paper clustered only ACTIVE peptides; this clusters all designs.
+   saved -> figures_6mer/10_binding_modes.png
+
+==========================================================================
+FIGURE 11: Agreement between AlphaFold's two models
+QUESTION: Do model 1 and model 2 agree on scores, and (if model 2 files are here) on pose and contacts?
+==========================================================================
+
+   scores of the two models, 1500 designs (averaged scores in the other figures):
+   ipTM : mean |m1-m2| 0.059; 3 designs differ by more than 0.2; correlation r=0.38
+   pLDDT: mean |m1-m2| 3.2 points; r=0.31
+   composite: r=0.33; the top-40 designs by model 1 and by model 2 share 0 designs
+   at the level of the 538 DISTINCT sequences (identical sequences score identically, so this is the effective sample): composite r=0.24
+   spread of the composite across designs: model 1 0.17-0.47, model 2 0.17-0.48 (a narrow range makes correlations fragile)
+   saved -> figures_6mer/11a_model_scores.png
+
+   structures (model 1 vs model 2 of the same design):
+
+==========================================================================
+FIGURE 11: Agreement between AlphaFold's two models
+QUESTION: Does model 2 put the peptide where model 1 does, and give similar scores?
+==========================================================================
+   structures: ALL local files (1500) - no pdbs_selected/ folder yet
+
+   designs with both structures : 1500
+   contacted residues, model 1 vs 2 (Jaccard, 1 = identical): median 0.69; 84% of designs share at least half
+   peptide C-alpha RMSD after aligning the receptors : median 0.9 A; 11% differ by more than 3 A
+   ipTM of model 1 vs model 2 (1500 designs): mean |difference| 0.06
+
+   READING IT: designs where both models agree (high Jaccard, small RMSD, similar ipTM) are
+   the more trustworthy; a large gap means the averaged score hides a disagreement.
+   Pocket/hotspot views that use both:  _analyse_structures(files, pocket, view='consensus')
+   saved -> figures/11_model_agreement.png
+
+==========================================================================
+FIGURE 12: Extra: time per design
+QUESTION: How long did each design take, and did it differ between jobs and tasks? (relevant to the A100 speed differences)
+==========================================================================
+
+   all designs: median 6.7 min, mean 6.5, 10th-90th percentile 4.7-9.9; total design time 162.7 h
+   (the first design of each process also pays ~2 min of JAX compile; the medians are not affected)
+
+   task   designs   median min   (a job runs several tasks one after another, so neighbours in time share a node)
+      0        50         5.3
+      1        50         5.7
+      2        50         6.8
+      3        50         9.9
+      4        50         9.9
+      5        50         9.8
+      6        50         8.5
+      7        50         4.2
+      8        50         7.7
+      9        50         7.6
+     10        50         5.1
+     11        50        10.3
+     12        50         4.8
+     13        50         4.8
+     14        50         4.8
+     15        50         4.8
+     16        50         7.0
+     17        50        10.3
+     18        50         6.8
+     19        50         6.8
+     20        50         6.8
+     21        50         5.1
+     22        50         2.3
+     23        50         4.8
+     24        50         4.9
+     25        50         4.9
+     26        50         4.8
+     27        50         8.1
+     28        50         5.8
+     29        50         9.9
+   saved -> figures_6mer/12_time_per_design.png
